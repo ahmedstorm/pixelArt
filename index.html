@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pixel Art Converter</title>
+        <link rel="stylesheet" href="style.css">
+    
+    </head>
+    <body>
+    <div class="app">
+        <h1>🎨 Pixel Art Converter</h1>
+        <div class="card">
+            <label class="upload" id="uploadLabel">
+                <input type="file" id="fileInput" accept="image/*">
+                <span>📁 Click To Choose an image, or drop one here</span>
+            </label>
+            <button id="sampleBtn">Use Sample Image</button>
+            <div id="status">No image loaded yet</div>
+        </div>
+        <div class="card">
+            <div class="row">
+                <label>Grid size</label>
+                <input type="range" id="sizeSlider" min="16" max="128" value="64">
+                <output id="sizeLabel">64</output>
+            </div>
+            <div class="row">
+                <label>Palette</label>
+                <select id="paletteSelect">
+                    <option value="original">original colors</option>
+                    <option value="retro16">PICO-8 (16 colors)</option>
+                    <option value="gameboy">Game Boy (4 shades)</option>
+                    <option value="custom">Custom</option>
+                </select>
+                <span></span>
+            </div>
+            <div class="row" id="customRow" hidden>
+                <label>colors</label>
+                <input type="range" id="colorSlider" min="2" max="64" value="16">
+                <output id="colorLabel">16</output>
+            </div>
+            <div class="row">
+                <label>Brightness</label>
+                <input type="range" id="brightness" min="-100" max="100" value="0">
+                <output id="brightLabel">0</output>
+            </div>
+            <div class="row">
+                <label>Contrast</label>
+                <input type="range" id="contrast" min="-100" max="100" value="0">
+                <output id="contrastLabel">0</output>
+            </div>
+        </div>
+        <div class="preview">
+            <div>
+                <div class="preview-label"> original </div>
+                <div class="preview-wrap"><canvas id="beforeCanvas"></canvas></div>
+            </div>
+            <div>
+                <div class="preview-label"> Pixel art </div>
+                <div class="preview-wrap"><canvas id="afterCanvas"></canvas></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="row" style="grid-template-columns: 100px 1fr 150px;">
+                <label>Export scale</label>
+                <select id="scaleSelect">
+                    <option value="2">2x</option>
+                    <option value="4" selected>4x</option>
+                    <option value="8">8x</option>
+                </select>
+                <button id="downloadBtn" class="primary">⬇ Download PNG</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    </body>
+</html>
